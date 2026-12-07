@@ -7,7 +7,7 @@
     displayManager.sddm.wayland.enable = true;
     displayManager.defaultSession = "plasma";
 
-    journald.extraConfig = "SystemMaxUse=1G";
+    journald.settings.Journal.SystemMaxUse = "1G";
 
     # Enable the OpenSSH daemon.
     openssh.enable = true;
@@ -25,4 +25,5 @@
     ];
   };
 
+  security.pam.services.sddm.kwallet.enable = true;
 }

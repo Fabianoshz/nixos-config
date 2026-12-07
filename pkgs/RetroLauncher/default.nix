@@ -96,7 +96,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "retro-launcher";
-  version = "0.8.7";
+  version = "0.8.8";
 
   # third_party/Retro-Runtime is a submodule.
   src = fetchFromGitHub {
@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "Retro-Launcher";
     rev = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-tdZjVwcLhQcoVaqHA5xVoE4gf+yIVr31kZOPtqRg8Hk=";
+    hash = "sha256-PtR1s2ItLM/Qee4D3/EzPfLbEmI3bbRvO2nkySKQ7is=";
   };
 
   nativeBuildInputs = [

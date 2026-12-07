@@ -53,6 +53,14 @@ in
         "decky-pip" = {
           src = decky-pip;
         };
+        "hltb-for-deck" = {
+          src = pkgs.fetchzip {
+            url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/bd54a23b0b8ec0798aa590e5be236522a593529d7680e77fb888e2971bf3d558.zip";
+            sha256 = "sha256-UcfqvANnntkZ1aQQ2xx/KZp+XHCQ89yYHB/cai0hay0=";
+            extension = "zip";
+            stripRoot = true;
+          };
+        };
         "protondb-decky" = {
           src = pkgs.fetchzip {
             url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/90a3453ac02709cad64096e7539fd8141fa56f99ae3441fc24a4990dc9684358.zip";

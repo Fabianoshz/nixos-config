@@ -29,24 +29,24 @@
 let
   ffmpegPrebuilt = {
     aarch64-linux = fetchurl {
-      url = "https://github.com/Vita3K/ffmpeg-core/releases/download/e744193/ffmpeg-linux-arm64.zip";
-      hash = "sha256-I8FXlKewQeaLl2/zMbb1wTK0l/XHdSd3RpCKRYElgm8=";
+      url = "https://github.com/Vita3K/ffmpeg-core/releases/download/eaf918c/ffmpeg-linux-arm64.zip";
+      hash = "sha256-kS1zLOTb3bhBCwUfgWLkyQTGShOP+FFpnWRNad/m7gE=";
     };
     x86_64-linux = fetchurl {
-      url = "https://github.com/Vita3K/ffmpeg-core/releases/download/e744193/ffmpeg-linux-x64.zip";
-      hash = "sha256-C0fMUAg6YD9U7ISVjAGS7zF1TmVF4XpGjOdFE2H1i7E=";
+      url = "https://github.com/Vita3K/ffmpeg-core/releases/download/eaf918c/ffmpeg-linux-x64.zip";
+      hash = "sha256-u5NfEVpL8yTWy/xYGDtOD9HFW9KbQkd9tCNXN1riSpU=";
     };
   }.${stdenv.hostPlatform.system};
 in
 llvmPackages_20.stdenv.mkDerivation {
   pname = "libretro-vita3k";
-  version = "0.2.1-4123-unstable-2026-10-24";
+  version = "0.2.1-4123-unstable-2026-11-26";
 
   src = fetchFromGitHub {
     owner = "WizzardSK";
     repo = "vita3k-libretro";
-    rev = "ab4891a3f53a22264f88233a3238f0e887104cb3";
-    hash = "sha256-OojmUXDpp4MfyrWAcbZt5bNWhhYpemNWnkaZ/Ay7Tek=";
+    rev = "5ca83a84d636d7f35ea5091763d18e11af914d4d";
+    hash = "sha256-oN7hmWAfgGRG11XyzevvTZbedJ5eZ1iq/PRAQKE1Nf4=";
     fetchSubmodules = true;
   };
 
@@ -58,7 +58,7 @@ llvmPackages_20.stdenv.mkDerivation {
     bash
     which
     gcc
-    llvmPackages_20.lld
+    llvmPackages_20.bintools
   ];
 
   buildInputs = [
@@ -77,6 +77,8 @@ llvmPackages_20.stdenv.mkDerivation {
     libxkbcommon
     zlib
   ];
+
+  env.B2_DONT_EMBED_MANIFEST = "1";
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_LIBRETRO" true)

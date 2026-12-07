@@ -42,12 +42,9 @@ in
         "x-systemd.after=wait-for-dns.service" # Wait for DNS to be ready
         "x-systemd.idle-timeout=600" # Unmount after 10 minutes of inactivity
         "nfsvers=4.2"
+        "proto=tcp"
         "_netdev"
         "nofail"
-        "soft" # Use soft mounts to prevent indefinite hangs
-        "timeo=30" # 3 second timeout (30 deciseconds)
-        "retrans=2" # Retry 2 times before giving up
-        "nordirplus" # Disable READDIRPLUS for better compatibility
       ];
     };
     "/mnt/default/common" = {
@@ -58,12 +55,9 @@ in
         "x-systemd.after=wait-for-dns.service" # Wait for DNS to be ready
         "x-systemd.idle-timeout=600" # Unmount after 10 minutes of inactivity
         "nfsvers=4.2"
+        "proto=tcp"
         "_netdev"
         "nofail"
-        "soft" # Use soft mounts to prevent indefinite hangs
-        "timeo=30" # 3 second timeout (30 deciseconds)
-        "retrans=2" # Retry 2 times before giving up
-        "nordirplus" # Disable READDIRPLUS for better compatibility
       ];
     };
   };
@@ -143,8 +137,6 @@ in
     loader.timeout = 0;
     kernelParams = [ "quiet" "rd.systemd.show_status=false" "rd.udev.log_level=3" "udev.log_priority=3" ];
     consoleLogLevel = 0;
-    initrd.verbose = false;
-    initrd.systemd.enable = true;
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
 
@@ -156,7 +148,10 @@ in
     config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
       "claude-code"
       "discord"
+      "discord-unwrapped"
       "grayjay"
+      "grayjay-frontend"
+      "grayjay-libcurlshim"
       "obsidian"
       "steam"
       "steam-original"

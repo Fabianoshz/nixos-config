@@ -6,6 +6,17 @@ in
   programs.firefox = {
     enable = true;
     nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
+    policies."3rdparty".Extensions."uBlock0@raymondhill.net" =
+      let
+        unifiUpgradeModal = ''[data-uic-component="Modal.Overlay"]:has(video[src*="networkServerUpgrade"])'';
+      in
+      {
+        userSettings = [ [ "userFiltersTrusted" "true" ] ];
+        toOverwrite.filters = [
+          "unifi-controller.${general.domain}##${unifiUpgradeModal}"
+          "unifi-controller.${general.domain}##+js(trusted-click-element, ${unifiUpgradeModal} [data-uic-component=\"ButtonInline\"])"
+        ];
+      };
     profiles.main = {
       id = 0;
 

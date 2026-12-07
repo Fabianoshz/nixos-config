@@ -2,11 +2,11 @@
 
 stdenv.mkDerivation rec {
   pname = "gen1recomp";
-  version = "0.4.4";
+  version = "0.4.8";
 
   src = fetchurl {
     url = "https://github.com/bryanthaboi/gen1recomp/releases/download/v${version}/gen1recomp-${version}.love";
-    hash = "sha256-DzqVxu8LNUreDuGJH6a1FxhW+QEWjnZarhPrYwb/338=";
+    hash = "sha256-IYmWBk4RSh4SXKiYGcPtt982f5lVTUL73/kfdXYr9Qo=";
   };
 
   nativeBuildInputs = [ makeWrapper copyDesktopItems unzip imagemagick ];

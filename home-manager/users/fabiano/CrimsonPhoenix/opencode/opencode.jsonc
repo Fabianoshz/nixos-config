@@ -1,5 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "claude-agent": {}
+  },
   // DeepSeek V4.1 Flash: strong coding model, ~$0.15/$0.60 per M tokens.
   // Requires DEEPSEEK_API_KEY (run `opencode providers login -p deepseek`).
   "model": "deepseek/deepseek-flash",

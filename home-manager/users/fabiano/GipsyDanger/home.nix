@@ -25,6 +25,16 @@
   };
   programs.gpg.homedir = "${config.xdg.dataHome}/gnupg";
 
+  xdg.configFile."opencode/opencode.jsonc".text = builtins.toJSON {
+    "$schema" = "https://opencode.ai/config.json";
+    providers.claude-agent = { };
+    mcp.tasks = {
+      type = "remote";
+      url = "http://127.0.0.1:8808/mcp";
+      headers.Authorization = "Bearer {file:~/.config/opencode/tasks-mcp-token}";
+    };
+  };
+
   xdg.autostart = {
     enable = true;
     entries = [
@@ -34,14 +44,14 @@
 
   xdg.desktopEntries =
     let
-      shield = id: name: host: {
+      scrcpy = id: name: host: {
         ${id} = {
           inherit name;
           exec = "${pkgs.writeShellApplication {
             name = id;
             runtimeInputs = [ pkgs.android-tools pkgs.scrcpy ];
             text = ''
-              device=${host}.in.gambiarra.net:5555
+              device=${host}:5555
               adb connect "$device"
               exec scrcpy -s "$device" --no-audio --keyboard=uhid --mouse=uhid --max-size=1280 --no-clipboard-autosync --window-title="${name}"
             '';
@@ -60,8 +70,9 @@
         type = "Application";
       };
     }
-    // shield "shield-sala" "Shield Sala - scrcpy" "nvidia-shield-6b09ad"
-    // shield "shield-suite" "Shield Suíte - scrcpy" "nvidia-shield-6b0812";
+    // scrcpy "shield-sala" "Shield Sala - scrcpy" "nvidia-shield-6b09ad.pvt.gambiarra.net"
+    // scrcpy "shield-suite" "Shield Suíte - scrcpy" "nvidia-shield-6b0812.pvt.gambiarra.net"
+    // scrcpy "echo-show-5-2gen-6e70a8" "Echo Show 5 (2nd gen) - scrcpy" "echo-Show-5-2gen-6e70a8.iot.gambiarra.net";
 
   services.ssh-agent = {
     enable = true;
@@ -116,6 +127,7 @@
     pkgs.discord
     pkgs.feishin
     pkgs.godot
+    pkgs.grayjay
     pkgs.htop
     pkgs.iotop
     pkgs.keepassxc
@@ -129,14 +141,11 @@
     pkgs.rpi-imager
     pkgs.ssm-session-manager-plugin
     pkgs.steamtinkerlaunch
-    pkgs.sweethome3d.application
+    pkgs.sweethome3d
     pkgs.unzip
     pkgs.usbutils
     pkgs.virt-manager
     pkgs.vlc
-
-    pkgs.unstable.claude-code
-    pkgs.unstable.grayjay
 
     # Rice stuff
     inputs.lightly.packages.${pkgs.stdenv.hostPlatform.system}.darkly-qt5

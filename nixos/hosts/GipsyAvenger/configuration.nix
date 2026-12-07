@@ -64,12 +64,9 @@ in
         "x-systemd.after=wait-for-dns.service" # Wait for DNS to be ready
         "x-systemd.idle-timeout=600" # Unmount after 10 minutes of inactivity
         "nfsvers=4.2"
+        "proto=tcp"
         "_netdev"
         "nofail"
-        "soft" # Use soft mounts to prevent indefinite hangs
-        "timeo=30" # 3 second timeout (30 deciseconds)
-        "retrans=2" # Retry 2 times before giving up
-        "nordirplus" # Disable READDIRPLUS for better compatibility
       ];
     };
   };
@@ -186,6 +183,7 @@ in
         "steam-original"
         "steam-run"
         "steam-unwrapped"
+        "starship-sf64"
         "steamdeck-hw-theme"
         "symphony-recomp"
       ];

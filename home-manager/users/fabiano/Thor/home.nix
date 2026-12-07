@@ -18,6 +18,8 @@
 
   programs.home-manager.enable = true;
 
+  services.mpris-proxy.enable = true;
+
   services.home-manager.autoExpire = {
     enable = true;
     timestamp = "-30 days";
@@ -48,14 +50,40 @@
   };
 
   home.packages = [
-    (pkgs.callPackage ../../../../pkgs/gen1recomp { })
     pkgs.dig
     pkgs.feishin
     pkgs.git
     pkgs.go-task
+    (pkgs.jellyfin-desktop.overrideAttrs (old: {
+      qtWrapperArgs = old.qtWrapperArgs ++ [ "--set MESA_LOADER_DRIVER_OVERRIDE zink" ];
+    }))
+    pkgs.moonlight-qt
     pkgs.unzip
     pkgs.usbutils
     pkgs.vlc
+
+    # KDE
+    pkgs.kdePackages.elisa
+    pkgs.kdePackages.filelight
+    pkgs.kdePackages.konsole
+    pkgs.kdePackages.krdc
+    pkgs.kdePackages.krfb
+    pkgs.kdePackages.yakuake
+
+    (pkgs.callPackage ../../../../pkgs/dw3-definitive { })
+    (pkgs.callPackage ../../../../pkgs/gen1recomp { })
+    (pkgs.unstable.starship-sf64.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace CMakeLists.txt \
+          --replace-fail 'set(CPU_OPTION -mfpu=neon)' 'set(CPU_OPTION "")' \
+          --replace-fail 'file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/master/sse2neon.h" "''${SSE2NEON_DIR}/sse2neon.h")' \
+                         'file(COPY "${pkgs.unstable.sse2neon}/include/sse2neon.h" DESTINATION "''${SSE2NEON_DIR}")'
+        substituteInPlace src/audio/mixer.c \
+          --replace-fail '#if defined(__SSE2__) || defined(__aarch64__)' '#if defined(__SSE2__)'
+      '';
+      meta = old.meta // { platforms = old.meta.platforms ++ [ "aarch64-linux" ]; };
+    }))
+
     ((pkgs.unstable.amethyst-mod-manager.override {
       me3 = pkgs.emptyDirectory;
       umu-launcher = pkgs.emptyDirectory;
@@ -67,6 +95,7 @@
     }))
 
     (pkgs.unstable.grayjay.overrideAttrs (old: {
+      makeWrapperArgs = old.makeWrapperArgs ++ [ "--set" "MESA_LOADER_DRIVER_OVERRIDE" "zink" ];
       preBuild = old.preBuild + ''
         mkdir -p JustCef/obj/justcef/net8.0/1/linux-arm64
         cp ${pkgs.fetchurl {
@@ -76,12 +105,5 @@
       '';
     }))
 
-    # KDE
-    pkgs.kdePackages.elisa
-    pkgs.kdePackages.filelight
-    pkgs.kdePackages.konsole
-    pkgs.kdePackages.krdc
-    pkgs.kdePackages.krfb
-    pkgs.kdePackages.yakuake
   ];
 }

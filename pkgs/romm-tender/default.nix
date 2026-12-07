@@ -1,4 +1,4 @@
-# Tender (romm-tender) 0.33.0, patched to run without RetroDECK:
+# Tender (romm-tender) 0.33.1, patched to run without RetroDECK:
 # games launch in Nix RetroArch, ROMs live in ~/Games/Roms/<system>.
 { lib
 , stdenv
@@ -34,6 +34,9 @@
   # zip per game; see standalone_saves.py.
   #   { emulator; dir; stage; layout; }
 , standaloneSaves ? { }
+  # RomM firmware platform slug -> subfolder of the BIOS folder, for files no
+  # emulator declares a placement for.
+, biosDirs ? { }
 }:
 
 let
@@ -105,6 +108,17 @@ let
     ''
   );
 
+  nixBiosDirsPy = writeText "nix_bios_dirs.py" ''
+    from domain.firmware_paths import parse_firmware_slug
+
+    _DIRS = ${builtins.toJSON biosDirs}
+
+
+    def parts(firmware):
+        d = _DIRS.get(parse_firmware_slug(firmware.get("file_path", "")))
+        return [d] if d else []
+  '';
+
   launcher = writeShellScript "rom-launcher" ''
     # Tender's Steam shortcut launcher, redirected to Nix RetroArch.
     # Tender bakes `flatpak run net.retrodeck.retrodeck [-e "..."] '<rom>'`;
@@ -158,11 +172,11 @@ let
     '';
   };
 
-  tender = runCommand "romm-tender-0.33.0"
+  tender = runCommand "romm-tender-0.33.1"
     {
       src = fetchurl {
-        url = "https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.0/tender.zip";
-        hash = "sha256-evnsYDrnE/lrsizwCW/LOuJB2Syb1SZrF/DXhNzpqb8=";
+        url = "https://github.com/danielcopper/romm-tender/releases/download/tender-v0.33.1/tender.zip";
+        hash = "sha256-jhjvDDxrTKcUcgUDGUHagPesvB6tPA1Y6Yt0LKwNx38=";
       };
       nativeBuildInputs = [ unzip ];
       passthru = { inherit launcher; };
@@ -193,6 +207,14 @@ let
                        'return os.path.join(self._user_home, "Games", "Retroarch", "System")' \
         --replace-fail 'return self._get_path("saves_path", "saves")' \
                        'return os.path.join(self._user_home, "Games", "Retroarch", "Saves")'
+
+      cp ${nixBiosDirsPy} $out/py_modules/nix_bios_dirs.py
+      substituteInPlace $out/py_modules/services/firmware/demand.py \
+        --replace-fail 'return safe_join(bios_base, firmware.get("file_name", ""))' \
+                       'return safe_join(bios_base, *__import__("nix_bios_dirs").parts(firmware), firmware.get("file_name", ""))'
+      substituteInPlace $out/py_modules/services/firmware/status.py \
+        --replace-fail '"md5": fw.get("md5_hash", ""),' \
+                       '"md5": fw.get("md5_hash", ""), "file_path": fw.get("file_path", ""),'
 
       cp ${nixCores} $out/py_modules/nix_cores.json
       cp ${nixCoresPy} $out/py_modules/nix_cores.py

@@ -62,8 +62,6 @@ in
   environment.sessionVariables.TZ = config.time.timeZone;
   i18n.defaultLocale = lib.mkForce "en_US.UTF-8";
 
-  # nix-on-thor's legacy shell hook is incompatible with systemd initrd.
-  boot.initrd.postDeviceCommands = lib.mkForce "";
 
   systemd.user.services.thor-gamescope.environment.GAMESCOPE_BOTTOM_SCREEN_TITLES =
     "^RetroArch - Screen [2-9]$";
@@ -80,6 +78,17 @@ in
     memoryPercent = 50;
   };
   boot.kernel.sysctl."vm.swappiness" = 180;
+
+  boot.consoleLogLevel = 0;
+  boot.kernelParams = [
+    "quiet"
+    "rd.systemd.show_status=false"
+    "systemd.show_status=false"
+    "fbcon=rotate:1"
+    "rd.udev.log_level=3"
+    "udev.log_priority=3"
+    "vt.global_cursor_default=0"
+  ];
 
   environment.systemPackages = with pkgs; [
     vim

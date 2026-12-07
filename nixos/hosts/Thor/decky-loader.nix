@@ -16,6 +16,9 @@ let
       psvita = pkgs.callPackage ../../../pkgs/libretro-vita3k { };
       pico = pkgs.callPackage ../../../pkgs/libretro-fake08 { };
     };
+    biosDirs = {
+      psvita = "vita3k";
+    };
     standaloneSaves = {
       psp = {
         emulator = "PPSSPP";
@@ -47,6 +50,10 @@ in
       pkgs.curl
       pkgs.ffmpeg # For GameThemeMusic plugin
       pkgs.python3
+      pkgs.networkmanager
+      pkgs.iproute2
+      pkgs.getent
+      pkgs.iputils
     ];
     extraPythonPackages = pythonPackages: [
       pythonPackages.hid
@@ -54,6 +61,14 @@ in
 
     # Got from: https://plugins.deckbrew.xyz/plugins
     plugins = {
+      "hltb-for-deck" = {
+        src = pkgs.fetchzip {
+          url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/bd54a23b0b8ec0798aa590e5be236522a593529d7680e77fb888e2971bf3d558.zip";
+          sha256 = "sha256-UcfqvANnntkZ1aQQ2xx/KZp+XHCQ89yYHB/cai0hay0=";
+          extension = "zip";
+          stripRoot = true;
+        };
+      };
       "protondb-decky" = {
         src = pkgs.fetchzip {
           url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/90a3453ac02709cad64096e7539fd8141fa56f99ae3441fc24a4990dc9684358.zip";
@@ -85,6 +100,22 @@ in
           extension = "zip";
           stripRoot = true;
         };
+      };
+      "TunnelDeck" = {
+        src = pkgs.runCommand "TunnelDeck-1.0.6"
+          {
+            src = pkgs.fetchzip {
+              url = "https://cdn.tzatzikiweeb.moe/file/steam-deck-homebrew/versions/9e1794477fe3a21ec7a42a47ed4145306c029f29ee1ec4ca317fd8a31ca24964.zip";
+              sha256 = "sha256-PKtQX7y1o92Pw85azUgZRrnaLrSCF0sob/SSyODpJgg=";
+              extension = "zip";
+              stripRoot = true;
+            };
+          } ''
+          cp -r $src $out
+          chmod -R u+w $out
+          substituteInPlace $out/main.py \
+            --replace-fail 'HOMEBREW_PATH = HOME_PATH + "/homebrew"' 'HOMEBREW_PATH = "${config.jovian.decky-loader.stateDir}"'
+        '';
       };
       "Tender" = {
         src = romm-tender;
