@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,16 +16,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lightly.url = "github:Bali10050/Darkly/?ref=v0.5.37";
-
-    # Bleeding edge stuff
-
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
     home-manager-master = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    lightly.url = "github:Bali10050/Darkly/?ref=v0.5.37";
 
     jovian-nixos = {
       url = "github:Jovian-Experiments/Jovian-NixOS/development";
@@ -79,17 +77,6 @@
             { nixpkgs.hostPlatform = system; }
             ./nixos/hosts/GipsyDanger/configuration.nix
 
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  unstable = import nixpkgs-unstable {
-                    system = prev.stdenv.hostPlatform.system;
-                    config.allowUnfree = true;
-                  };
-                })
-              ];
-            }
-
             "${patchHomeManager home-manager system}/nixos"
             {
               home-manager.useGlobalPkgs = true;
@@ -125,17 +112,6 @@
             { nixpkgs.hostPlatform = "aarch64-linux"; }
             ./nixos/hosts/Thor/configuration.nix
 
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  unstable = import nixpkgs-unstable {
-                    system = prev.stdenv.hostPlatform.system;
-                    config.allowUnfree = true;
-                  };
-                })
-              ];
-            }
-
             inputs.nix-on-thor.nixosModules.thor
             "${patchHomeManager home-manager "aarch64-linux"}/nixos"
             {
@@ -153,17 +129,6 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/hosts/CrimsonPhoenix/configuration.nix
-
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  unstable = import nixpkgs-unstable {
-                    system = prev.stdenv.hostPlatform.system;
-                    config.allowUnfree = true;
-                  };
-                })
-              ];
-            }
 
             "${patchHomeManager home-manager system-mac}/nix-darwin"
             {
@@ -191,17 +156,6 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/hosts/D5FXW3H24T/configuration.nix
-
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  unstable = import nixpkgs-unstable {
-                    system = prev.stdenv.hostPlatform.system;
-                    config.allowUnfree = true;
-                  };
-                })
-              ];
-            }
 
             "${patchHomeManager home-manager system-mac}/nix-darwin"
             {

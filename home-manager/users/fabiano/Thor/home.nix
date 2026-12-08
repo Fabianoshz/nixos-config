@@ -72,29 +72,29 @@
 
     (pkgs.callPackage ../../../../pkgs/dw3-definitive { })
     (pkgs.callPackage ../../../../pkgs/gen1recomp { })
-    (pkgs.unstable.starship-sf64.overrideAttrs (old: {
+    (pkgs.starship-sf64.overrideAttrs (old: {
       postPatch = (old.postPatch or "") + ''
         substituteInPlace CMakeLists.txt \
           --replace-fail 'set(CPU_OPTION -mfpu=neon)' 'set(CPU_OPTION "")' \
           --replace-fail 'file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/master/sse2neon.h" "''${SSE2NEON_DIR}/sse2neon.h")' \
-                         'file(COPY "${pkgs.unstable.sse2neon}/include/sse2neon.h" DESTINATION "''${SSE2NEON_DIR}")'
+                         'file(COPY "${pkgs.sse2neon}/include/sse2neon.h" DESTINATION "''${SSE2NEON_DIR}")'
         substituteInPlace src/audio/mixer.c \
           --replace-fail '#if defined(__SSE2__) || defined(__aarch64__)' '#if defined(__SSE2__)'
       '';
       meta = old.meta // { platforms = old.meta.platforms ++ [ "aarch64-linux" ]; };
     }))
 
-    ((pkgs.unstable.amethyst-mod-manager.override {
+    ((pkgs.amethyst-mod-manager.override {
       me3 = pkgs.emptyDirectory;
       umu-launcher = pkgs.emptyDirectory;
     }).overrideAttrs (old: {
       amethyst_filegraph = old.amethyst_filegraph.overrideAttrs (o: {
-        nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [ pkgs.unstable.pkg-config ];
-        buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.unstable.sqlite ];
+        nativeBuildInputs = (o.nativeBuildInputs or [ ]) ++ [ pkgs.pkg-config ];
+        buildInputs = (o.buildInputs or [ ]) ++ [ pkgs.sqlite ];
       });
     }))
 
-    (pkgs.unstable.grayjay.overrideAttrs (old: {
+    (pkgs.grayjay.overrideAttrs (old: {
       makeWrapperArgs = old.makeWrapperArgs ++ [ "--set" "MESA_LOADER_DRIVER_OVERRIDE" "zink" ];
       preBuild = old.preBuild + ''
         mkdir -p JustCef/obj/justcef/net8.0/1/linux-arm64

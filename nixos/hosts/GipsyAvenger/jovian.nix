@@ -10,7 +10,7 @@ in
   jovian = {
     hardware.has.amd.gpu = true;
     devices.steamdeck.enable = false;
-    devices.steamdeck.enablePerfControlUdevRules = true;
+    hardware.amd.gpu.enableUserspacePerfControl = true;
 
     steam = {
       autoStart = true;

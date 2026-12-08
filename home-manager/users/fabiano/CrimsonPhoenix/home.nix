@@ -57,9 +57,9 @@ in
     pkgs.thunderbird
     tasksOrg
 
-    pkgs.unstable.opencode
-    pkgs.unstable.opencode-desktop
-    pkgs.unstable.container
+    pkgs.opencode
+    pkgs.opencode-desktop
+    pkgs.container
   ];
 
   # Let Home Manager install and manage itself.

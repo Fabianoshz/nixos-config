@@ -68,8 +68,8 @@
     pkgs.temporal-cli
     pkgs.tmux
 
-    pkgs.unstable.container
-    pkgs.unstable.opencode
+    pkgs.container
+    pkgs.opencode
   ];
 
   # Let Home Manager install and manage itself.
