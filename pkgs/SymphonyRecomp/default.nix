@@ -51,11 +51,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "symphony-recomp";
-  version = "1.2.0p";
+  version = "1.3.0p";
 
   src = fetchurl {
     url = "https://github.com/BlackLabelHQ/SymphonyRecomp/releases/download/v${finalAttrs.version}/SymphonyRecomp-v${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-jGaBP9ysVMHuHWgZRBcy6JtmI1SxVbrViyjvMrki0w0=";
+    hash = "sha256-j7/DzBQT3JLlwrnisj/6NRiinFlPbo/OSzw2v6KwRc8=";
   };
 
   # The tarball has no top level directory.

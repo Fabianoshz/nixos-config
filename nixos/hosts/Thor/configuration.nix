@@ -56,6 +56,14 @@ in
     };
   };
 
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "starship-sf64"
+      "grayjay"
+      "grayjay-frontend"
+      "grayjay-libcurlshim"
+    ];
+
   services.openssh.enable = true;
   time.timeZone = lib.mkForce "America/Sao_Paulo";
   # Steam's sandbox hides the zone name behind /.host-etc/localtime (UI shows Etc/Unknown).

@@ -95,8 +95,8 @@ in
       };
       "tab-master" = {
         src = pkgs.fetchzip {
-          url = "https://github.com/Tormak9970/TabMaster/releases/download/v2.16.2/TabMaster_v2.16.2.zip";
-          sha256 = "sha256-kUfEJ3X8Bwv8FIIfOvTUeMvmwmFpZdRr9apmC6cfOzM=";
+          url = "https://github.com/Tormak9970/TabMaster/releases/download/v3.1.1/TabMaster_v3.1.1.zip";
+          sha256 = "sha256-EXq/nKsDy/F/emlzZXVVZTchtkhXKeYMarEmd42vhUQ=";
           extension = "zip";
           stripRoot = true;
         };
@@ -121,11 +121,11 @@ in
         src = romm-tender;
       };
       "SDH-GameThemeMusic" = {
-        src = pkgs.runCommand "SDH-GameThemeMusic-1.8.2"
+        src = pkgs.runCommand "SDH-GameThemeMusic-1.8.2-1"
           {
             src = pkgs.fetchzip {
-              url = "https://github.com/MegalonVII/SDH-GameThemeMusic/releases/download/1.8.2/SDH-GameThemeMusic.zip";
-              sha256 = "sha256-/61RAI67Kwft8YoqGXaxYStWlWPfNHmrjTZVP8jeqao=";
+              url = "https://github.com/MegalonVII/SDH-GameThemeMusic/releases/download/1.8.2-1/SDH-GameThemeMusic.zip";
+              sha256 = "sha256-JnbsJVeX9HrqoUsYxx2GF1ujBeBtn42iJzOanFMTmzM=";
               stripRoot = true;
             };
           } ''

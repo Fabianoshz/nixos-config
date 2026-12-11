@@ -1,20 +1,4 @@
 { pkgs, lib, inputs, ... }:
-let
-  tasksOrg = pkgs.stdenvNoCC.mkDerivation {
-    pname = "tasks-org";
-    version = "15.14.1";
-    src = pkgs.fetchzip {
-      url = "https://update.tasks.org/tasks-org-15.14.1-mac-aarch64.zip";
-      hash = "sha256-39L22/eNprlx2fpXPCDI/liULRIqCEr25XXOCH+YFoc=";
-    };
-    installPhase = ''
-      runHook preInstall
-      mkdir -p $out/Applications/Tasks.org.app
-      cp -R Contents $out/Applications/Tasks.org.app/
-      runHook postInstall
-    '';
-  };
-in
 {
   home.stateVersion = "25.05";
 
@@ -55,7 +39,6 @@ in
     pkgs.keepassxc
     pkgs.ssm-session-manager-plugin
     pkgs.thunderbird
-    tasksOrg
 
     pkgs.opencode
     pkgs.opencode-desktop

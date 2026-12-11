@@ -4,7 +4,6 @@ let
   retroarchWithCores = import ../../../home-manager/users/fabiano/GipsyAvenger/retroarch.nix { inherit pkgs; };
   romm-tender = pkgs.callPackage ../../../pkgs/romm-tender { retroarch = retroarchWithCores; };
   decky-pip = pkgs.callPackage ../../../pkgs/decky-pip { };
-  sdl3-flydigi = pkgs.pkgsi686Linux.callPackage ../../../pkgs/sdl3-flydigi { };
 in
 {
   jovian = {
@@ -87,8 +86,8 @@ in
         };
         "tab-master" = {
           src = pkgs.fetchzip {
-            url = "https://github.com/Tormak9970/TabMaster/releases/download/v2.16.2/TabMaster_v2.16.2.zip";
-            sha256 = "sha256-kUfEJ3X8Bwv8FIIfOvTUeMvmwmFpZdRr9apmC6cfOzM=";
+            url = "https://github.com/Tormak9970/TabMaster/releases/download/v3.1.1/TabMaster_v3.1.1.zip";
+            sha256 = "sha256-EXq/nKsDy/F/emlzZXVVZTchtkhXKeYMarEmd42vhUQ=";
             extension = "zip";
             stripRoot = true;
           };
@@ -97,11 +96,11 @@ in
           src = romm-tender;
         };
         "SDH-GameThemeMusic" = {
-          src = pkgs.runCommand "SDH-GameThemeMusic-1.8.2"
+          src = pkgs.runCommand "SDH-GameThemeMusic-1.8.2-1"
             {
               src = pkgs.fetchzip {
-                url = "https://github.com/MegalonVII/SDH-GameThemeMusic/releases/download/1.8.2/SDH-GameThemeMusic.zip";
-                sha256 = "sha256-/61RAI67Kwft8YoqGXaxYStWlWPfNHmrjTZVP8jeqao=";
+                url = "https://github.com/MegalonVII/SDH-GameThemeMusic/releases/download/1.8.2-1/SDH-GameThemeMusic.zip";
+                sha256 = "sha256-JnbsJVeX9HrqoUsYxx2GF1ujBeBtn42iJzOanFMTmzM=";
                 stripRoot = true;
               };
             } ''
@@ -116,18 +115,6 @@ in
       };
     };
   };
-
-  # Swap in the patched SDL only over the exact Steam build it was made for.
-  systemd.user.services.steam-launcher.enableDefaultPath = false;
-  systemd.user.services.steam-launcher.serviceConfig.ExecStartPre = [
-    "${pkgs.writeShellScript "steam-sdl3-flydigi" ''
-      f="$HOME/.local/share/Steam/ubuntu12_32/libSDL3.so.0"
-      [ -f "$f" ] || exit 0
-      if [ "$(${pkgs.coreutils}/bin/sha256sum "$f" | ${pkgs.coreutils}/bin/cut -d' ' -f1)" = "${sdl3-flydigi.valve.sha256}" ]; then
-        ${pkgs.coreutils}/bin/install -m 755 ${sdl3-flydigi.lib}/lib/libSDL3.so.0 "$f"
-      fi
-    ''}"
-  ];
 
   systemd.services.decky-loader.restartTriggers =
     lib.mapAttrsToList (_: plugin: plugin.src) config.jovian.decky-loader.plugins;

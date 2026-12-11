@@ -9,6 +9,7 @@ let
   appsFormat = pkgs.formats.json { };
   staticAppsFile = appsFormat.generate "apps.json" config.services.sunshine.applications;
 
+  general = builtins.fromJSON (builtins.readFile ../../../sensitive/general.json);
   steamgriddb = builtins.fromJSON (builtins.readFile ../../../sensitive/steamgriddb.json);
 in
 {
@@ -22,6 +23,7 @@ in
         back_button_timeout = 2000;
         encoder = "software";
         file_apps = lib.mkForce "/home/fabiano/.config/sunshine/apps.json";
+        csrf_allowed_origins = "https://thor.pvt.${general.domain}:47990";
       };
       applications = {
         env = {

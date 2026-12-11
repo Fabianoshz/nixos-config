@@ -1,12 +1,12 @@
 { lib, retroarch-bare, fetchFromGitHub, makeBinaryWrapper }:
 retroarch-bare.overrideAttrs (old: {
-  version = "1.22.2-unstable-2026-12-01";
+  version = "1.22.2-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "RetroArch";
-    rev = "35eefa81280b6dee480a7e86d7572d4dd4baee99";
-    hash = "sha256-mIkauhDu+RKt50XWx9V7f4swdXSeL+vsYDqtQiadHbE=";
+    rev = "e6d68fe5d541711eae46ff0207fce9e808e2a467";
+    hash = "sha256-iD0/TzKOYJJfcxHDenQ6utpqUSEBMRAQQQFB5lLsG0I=";
   };
 
   nativeBuildInputs = old.nativeBuildInputs ++ [ makeBinaryWrapper ];

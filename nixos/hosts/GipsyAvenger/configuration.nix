@@ -199,13 +199,15 @@ in
       })
       (final: prev: {
         libretro = prev.libretro // {
+          # Pinned on purpose: this is the last commit with texture replacements.
+          # The next one (da5b07ebe) deletes the feature, so don't bump past it.
           pcsx2 = prev.libretro.pcsx2.overrideAttrs (old: {
-            version = "0-unstable-2026-10-09";
+            version = "0-unstable-2026-11-03";
             src = prev.fetchFromGitHub {
               owner = "libretro";
-              repo = "ps2";
-              rev = "5335635718de126120466ca811bac309cdc06f53";
-              hash = "sha256-IoOOX5zU9PfE9z1wu/WYlwC+g2p2FxgE2lMCPAKpJcM=";
+              repo = "parallel-ps2";
+              rev = "14c41e32babee56da4021be56336affa1458479e";
+              hash = "sha256-4linkECZqDcVWIWmNj6hrYdalBgULYuBSQ+tY74Cx80=";
               fetchSubmodules = true;
             };
             postPatch = (old.postPatch or "") + ''

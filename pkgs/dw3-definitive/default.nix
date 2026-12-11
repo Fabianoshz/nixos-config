@@ -16,14 +16,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dw3-definitive";
-  version = "0.9.3";
+  version = "0.9.5";
 
   src = fetchFromGitHub {
     owner = "al4xdev";
     repo = "digimon-world-3-definitive-edition";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-bwbxVpzL0inKDH0FgxOysQipsX1tOd7A7+DWc+RXbjk=";
+    hash = "sha256-yCeeoRPnGiJDmNpxNs4psliWZGWkUSks0eJ0S0/vxtM=";
   };
 
   nativeBuildInputs = [

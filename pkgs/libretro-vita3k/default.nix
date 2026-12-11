@@ -40,13 +40,13 @@ let
 in
 llvmPackages_20.stdenv.mkDerivation {
   pname = "libretro-vita3k";
-  version = "0.2.1-4123-unstable-2026-11-26";
+  version = "0.2.1-4123-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "WizzardSK";
     repo = "vita3k-libretro";
-    rev = "5ca83a84d636d7f35ea5091763d18e11af914d4d";
-    hash = "sha256-oN7hmWAfgGRG11XyzevvTZbedJ5eZ1iq/PRAQKE1Nf4=";
+    rev = "4ff952424e3c905dcf8c161f211434d23cf61688";
+    hash = "sha256-w8UX0Plzwr6nu2HZDvwhaC/RwkDI9KwOdzzvmYAV+Zw=";
     fetchSubmodules = true;
   };
 

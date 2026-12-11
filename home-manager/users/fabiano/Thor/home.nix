@@ -54,9 +54,6 @@
     pkgs.feishin
     pkgs.git
     pkgs.go-task
-    (pkgs.jellyfin-desktop.overrideAttrs (old: {
-      qtWrapperArgs = old.qtWrapperArgs ++ [ "--set MESA_LOADER_DRIVER_OVERRIDE zink" ];
-    }))
     pkgs.moonlight-qt
     pkgs.unzip
     pkgs.usbutils
@@ -72,6 +69,11 @@
 
     (pkgs.callPackage ../../../../pkgs/dw3-definitive { })
     (pkgs.callPackage ../../../../pkgs/gen1recomp { })
+
+    (pkgs.jellyfin-desktop.overrideAttrs (old: {
+      qtWrapperArgs = old.qtWrapperArgs ++ [ "--set MESA_LOADER_DRIVER_OVERRIDE zink" ];
+    }))
+
     (pkgs.starship-sf64.overrideAttrs (old: {
       postPatch = (old.postPatch or "") + ''
         substituteInPlace CMakeLists.txt \
@@ -97,13 +99,12 @@
     (pkgs.grayjay.overrideAttrs (old: {
       makeWrapperArgs = old.makeWrapperArgs ++ [ "--set" "MESA_LOADER_DRIVER_OVERRIDE" "zink" ];
       preBuild = old.preBuild + ''
-        mkdir -p JustCef/obj/justcef/net8.0/1/linux-arm64
+        mkdir -p JustCef/cs/obj/justcef/net8.0/22/linux-arm64
         cp ${pkgs.fetchurl {
-          url = "https://static.grayjay.app/justcef/1/JustCefNative-linux-arm64.zip";
-          hash = "sha256-YmAvNmBLF2HaILdQeFC6PXei45rQscNjvmJa6R2Jlus=";
-        }} JustCef/obj/justcef/net8.0/1/linux-arm64/JustCefNative-linux-arm64.zip
+          url = "https://static.grayjay.app/justcef/22/JustCefNative-linux-arm64.zip";
+          hash = "sha256-jlox06nRD0n6SAKdDnLLu9d+DvkMlBIEXkmzjisNMgQ=";
+        }} JustCef/cs/obj/justcef/net8.0/22/linux-arm64/JustCefNative-linux-arm64.zip
       '';
     }))
-
   ];
 }
